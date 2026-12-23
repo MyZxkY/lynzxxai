@@ -22,7 +22,7 @@ The notebook builds the upstream projects from source and stores OpenMausBot dat
 ## Runtime and security notes
 
 - Keep the Colab runtime connected while using LYNZZX AI. Colab is not a 24/7 host; stopping the runtime stops the services.
-- OpenMausBot uses its built-in Cloudflare tunnel and pairing flow. Do not share its URL or pairing code.
+- OpenMausBot stays on loopback and is exposed through Colab's authenticated port proxy. A one-time owner pairing code is minted locally. Do not share the proxy URL or pairing code.
 - Magpie Web is exposed through the authenticated Colab port proxy. Do not share that link; it can manage provider credentials.
 - Desktop-only features and host-computer control are not available merely by running the headless services in Colab. Browser/computer tools depend on the upstream server support and Colab runtime constraints.
 - This repository integrates upstream projects; it is not an official release of either.
