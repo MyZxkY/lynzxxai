@@ -1,41 +1,34 @@
 # LYNZZX AI
 
-One browser-accessible workspace combining the provider/model gateway capabilities of [Magpie](https://github.com/yetone/magpie) with the multi-agent chat and harness capabilities of [OpenMausBot](https://github.com/milind-soni/OpenMausBot).
+**LYNZZX AI** is a single browser workspace for Google Colab. It combines:
 
-## Target runtime
+- [Magpie](https://github.com/yetone/magpie) as the model/provider gateway, account pool, routing groups and fallback layer.
+- [OpenMausBot](https://github.com/milind-soni/OpenMausBot) as the browser chat UI and multi-agent harness.
 
-- Google Colab notebook
-- Browser access through a temporary HTTPS tunnel
-- One LYNZZX AI entry point and one unified interface
-- Persistent user data should be stored in Google Drive; Colab runtimes are temporary
+## Run it in Google Colab
 
-## Integration goals
+1. Open **[LYNZZX_AI_Colab.ipynb](./LYNZZX_AI_Colab.ipynb)** in GitHub and choose **Open in Colab**, or download the notebook and upload it to Google Colab.
+2. Run the notebook cells from top to bottom and allow Google Drive access.
+3. Open the LYNZZX AI URL printed by OpenMausBot and complete its pairing step.
+4. Open the Magpie Web link printed by the notebook. Add your provider accounts/API keys and check the models you want to use.
+5. In OpenMausBot, open **Settings → AI → Providers** and add an OpenAI-compatible provider:
+   - Name: `Magpie (LYNZZX)`
+   - Base URL: `http://127.0.0.1:3425/v1`
+   - API key: `magpie`
+6. Select a Magpie model for your agent and start chatting.
 
-### Magpie layer
-- Unified provider and model catalogue
-- Account/provider pooling and quota-aware routing where supported
-- Routing groups and fallback
-- OpenAI-compatible gateway endpoints
-- Provider and agent configuration
+The notebook builds the upstream projects from source and stores OpenMausBot data and Magpie configuration/data in `Google Drive/MyDrive/LYNZZX_AI`.
 
-### OpenMausBot layer
-- Multi-bot / multi-agent conversations
-- Per-agent model and instructions
-- Harness server, approvals and tool execution
-- Agent memory, tasks and connected-app integrations where supported
-- Browser/computer capabilities only where the Colab runtime and security model support them
+## Runtime and security notes
 
-## Important runtime boundary
+- Keep the Colab runtime connected while using LYNZZX AI. Colab is not a 24/7 host; stopping the runtime stops the services.
+- OpenMausBot uses its built-in Cloudflare tunnel and pairing flow. Do not share its URL or pairing code.
+- Magpie Web is exposed through the authenticated Colab port proxy. Do not share that link; it can manage provider credentials.
+- Desktop-only features and host-computer control are not available merely by running the headless services in Colab. Browser/computer tools depend on the upstream server support and Colab runtime constraints.
+- This repository integrates upstream projects; it is not an official release of either.
+- Magpie is MIT licensed. OpenMausBot's open-source core is Apache-2.0; some enterprise features are separately licensed. Preserve upstream license and attribution notices.
 
-The upstream projects are not both simple Python web apps. Magpie is a Go gateway and OpenMausBot includes a Node.js harness plus an Electron desktop application. On Colab, the practical target is to run the headless services and expose a browser UI through a single LYNZZX AI entry point. Desktop-only functions, host-computer control, native integrations, and services requiring persistent local login sessions may not be available in Colab. These must be adapted or clearly marked rather than represented as working when they are not.
+## Upstream projects
 
-## Upstream projects and licenses
-
-- Magpie — MIT. Preserve its copyright and license notice when redistributing its code.
-- OpenMausBot — Apache-2.0 for its open-source core. Preserve its license and NOTICE/attribution requirements. Some enterprise features are separately licensed; do not copy or enable them without the applicable rights.
-
-This repository is an integration project, not an official release of either upstream project.
-
-## Status
-
-Initial repository setup. Implementation and compatibility checks are tracked in subsequent commits.
+- https://github.com/yetone/magpie
+- https://github.com/milind-soni/OpenMausBot
